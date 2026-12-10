@@ -4,6 +4,7 @@ import com.aliothmoon.maafw.calibration.CalibrationCatalog
 import com.aliothmoon.maafw.calibration.CalibrationStorage
 import com.aliothmoon.maafw.config.passwordPlaintexts
 import com.aliothmoon.maafw.constant.AppFiles
+import com.aliothmoon.maafw.constant.DefaultDisplayConfig
 import com.aliothmoon.maafw.domain.OptionDefinition
 import com.aliothmoon.maafw.domain.OptionValue
 import com.aliothmoon.maafw.domain.ProjectDefinition
@@ -125,8 +126,8 @@ private fun loadManualSections(platform: CapabilityPlatform): List<Triple<String
         sections += Triple(
             "setup-backends",
             "Control Backends & Permissions",
-            "- Shizuku (recommended): Starts an isolated MaaFwVirtualDisplay (displayId > 0). Primary Display #0 is never touched unattended.\n" +
-                "- Root: Starts the privileged RemoteService via su with the same isolated MaaFwVirtualDisplay.\n" +
+            "- Shizuku (recommended): Starts an isolated ${DefaultDisplayConfig.VD_NAME} (displayId > 0). Primary Display #0 is never touched unattended.\n" +
+                "- Root: Starts the privileged RemoteService via su with the same isolated ${DefaultDisplayConfig.VD_NAME}.\n" +
                 "- Accessibility: Single-finger foreground control via MediaProjection + AccessibilityService. Requires explicit in-app confirmation; multi-touch pinch is rejected.",
         )
         sections += Triple(

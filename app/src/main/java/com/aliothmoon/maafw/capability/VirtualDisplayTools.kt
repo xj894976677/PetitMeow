@@ -1,5 +1,6 @@
 package com.aliothmoon.maafw.capability
 
+import com.aliothmoon.maafw.constant.DefaultDisplayConfig
 import com.aliothmoon.maafw.domain.RemoteBackend
 import com.aliothmoon.maafw.project.ZipSafety
 import com.aliothmoon.maafw.telemetry.TelemetryScrubber
@@ -29,7 +30,7 @@ internal const val MAX_QUEUE_ITEMS = 20
 internal fun buildVirtualDisplayTools(platform: CapabilityPlatform): List<CapabilityTool> = listOf(
     CapabilityTool(
         name = "get_virtual_display_status",
-        description = "Return active MaaFwVirtualDisplay id, resolution, DPI, flag tier, target package installation, occupancy, and visible packages.",
+        description = "Return active ${DefaultDisplayConfig.VD_NAME} id, resolution, DPI, flag tier, target package installation, occupancy, and visible packages.",
         category = ToolCategory.VIRTUAL_DISPLAY,
         tier = PermissionTier.VIRTUAL_DISPLAY_CONTROL,
         inputSchema = schemaObject(
@@ -169,7 +170,7 @@ internal fun buildVirtualDisplayTools(platform: CapabilityPlatform): List<Capabi
     ),
     CapabilityTool(
         name = "manage_virtual_display",
-        description = "Create, recreate, or stop MaaFwVirtualDisplay, or launch/focus/stop a whitelisted game package on it.",
+        description = "Create, recreate, or stop ${DefaultDisplayConfig.VD_NAME}, or launch/focus/stop a whitelisted game package on it.",
         category = ToolCategory.VIRTUAL_DISPLAY,
         tier = PermissionTier.VIRTUAL_DISPLAY_CONTROL,
         inputSchema = schemaObject(
