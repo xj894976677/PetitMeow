@@ -349,6 +349,9 @@ private:
     std::vector<std::string> tsp_order_;
     int consecutive_jump_fails_ = 0;
     std::map<std::pair<int, int>, int> jump_cell_fails_;
+    // 跨次 navigate_to_coast 保留的「死算假岸」黑名单：岸格 -> 过期时刻（秒）。
+    // 原先只存在单次调用的局部集合里，下一次返海又会选回同一片内陆假岸。
+    std::map<std::pair<int, int>, double> blind_false_shores_;
     GridEdge flat_stall_edge_{};
     int flat_stall_steps_ = 0;
     int frame_counter_ = 0;

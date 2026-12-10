@@ -928,6 +928,18 @@ CoastNavResult NavSession::navigate_to_coast(TaskContext& ctx,
         int stall_streak = 0;
         int blind_reached_retries = 0;
         std::set<std::pair<int, int>> failed_shores;
+        // 继承本会话内尚未过期的死算假岸，避免每次返海都重新选回同一片假岸。
+        {
+            const double now_s = ctx.clock->now_s();
+            for (auto it = blind_false_shores_.begin(); it != blind_false_shores_.end();) {
+                if (it->second <= now_s) {
+                    it = blind_false_shores_.erase(it);
+                } else {
+                    failed_shores.insert(it->first);
+                    ++it;
+                }
+            }
+        }
         // 为 Tier 3 实时 M 图 360° 外海方位兜底严格保留 35% (<=28s) 预算（timeout>=10s 时始终生效），防止缓存假岸耗尽超时。
         const double tier3_reserve_s =
             (allow_uncached_map_fallback && timeout_s >= 10.0) ? std::min(28.0, timeout_s * 0.35) : 0.0;
@@ -1018,12 +1030,16 @@ CoastNavResult NavSession::navigate_to_coast(TaskContext& ctx,
                 // 假到位守卫：开环死算以为走到岸边但实拍完全未见海面，
                 // 将当前假岸格及其 Chebyshev 半径 <= 3 格全部拉黑并强制开 M 图纠偏，转选真正开阔可达的大沙滩！
                 ++blind_reached_retries;
+                // 同步写入会话级黑名单（5 分钟后过期），让后续返海也避开这片假岸。
+                constexpr double kBlindFalseShoreTtlS = 300.0;
+                const double false_shore_expiry_s = ctx.clock->now_s() + kBlindFalseShoreTtlS;
                 for (int dy = -3; dy <= 3; ++dy) {
                     for (int dx = -3; dx <= 3; ++dx) {
                         const int fx = goal->gx + dx;
                         const int fy = goal->gy + dy;
                         if (grid_.in_bounds(fx, fy)) {
                             failed_shores.insert({fx, fy});
+                            blind_false_shores_[{fx, fy}] = false_shore_expiry_s;
                         }
                     }
                 }
