@@ -2,7 +2,7 @@
 
 [简体中文](../../zh/dev/mobile-asset-and-nav-index.md) · **English** | [Home](../../../README.en.md) · [User Manual](../user/manual.md) · [Changelog](../../../CHANGELOG.en.md) · [Build Guide](../../../BUILDING.en.md)
 
-> Updated: 2026-12-07 | Reference Resolution: `1280 × 720` (landscape 16:9, Android background virtual display `MaaFwVirtualDisplay`; primary `Display #0` untouched)
+> Updated: 2026-12-07 | Reference Resolution: `1280 × 720` (landscape 16:9, Android background virtual display `joseph 云游戏`; primary `Display #0` untouched)
 > Read-only upstream reference: [`architect9331/MaaPetit`](https://github.com/architect9331/MaaPetit) (unmodified)
 
 ## 1. Icon & Template Asset Overview
@@ -94,7 +94,7 @@
 
 ---
 
-## 3. Complete Mobile 18-App + 5-Dock Mapping (`MaaFwVirtualDisplay`, `1280×720`)
+## 3. Complete Mobile 18-App + 5-Dock Mapping (`joseph 云游戏`, `1280×720`)
 
 > Phone bezel `x=126..591, y=12..710`; top-left close `X (72,62)` (box `(53,43,54,52)`); 4 column centers `x = 198 / 305 / 412 / 519`. **Safe coverage: 17/17 safe apps + 3/3 safe dock slots captured.** **Never send `keyevent 4`** (kills the Unity process).
 

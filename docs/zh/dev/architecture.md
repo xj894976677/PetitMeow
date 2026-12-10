@@ -42,7 +42,7 @@ flowchart LR
    - `com.aliothmoon.maafw.capability` 封装全部无协议业务能力（任务配置原子读写、日志脱敏读取、健康检查、离线 OCR、UID 遮黑、`AgentProbeBridge`、虚拟屏生命周期与受限触控）。
    - `mcp/` 与 `ai/` **零互相依赖**、**均默认关闭**、各自持久化到独立 `SharedPreferences`（`petit_mcp_settings` / `petit_ai_settings`），均不进入便携配置导出，且被 Android 云备份与换机迁移排除。
 2. **双控后端统一抽象**
-   - **Shizuku / Root**：经特权进程桥接 `MaaAndroidNativeController`，支持 Android 10+ 后台虚拟屏（`MaaFwVirtualDisplay`，`720P` `1280×720 @ 240dpi` / `1080P` `1920×1080 @ 280dpi`）与最多 5 触点并发多指。
+   - **Shizuku / Root**：经特权进程桥接 `MaaAndroidNativeController`，支持 Android 10+ 后台虚拟屏（`joseph 云游戏`，`720P` `1280×720 @ 240dpi` / `1080P` `1920×1080 @ 280dpi`）与最多 5 触点并发多指。
    - **无障碍 + MediaProjection**：通过 `app/src/main/native/custom_controller.cpp` 注册 `MaaCustomController` JNI 回调，调用 `AccessibilityService.dispatchGesture()` 与分段续接笔画；Agent 自动降级为前台单指与保守红线脉冲（`85ms / 195ms`）。
 3. **自包含 C++20 Native Agent（`agent/`）**
    - 静态核心库 `petit_core` 零 OpenCV 依赖，提供 **27 个 C++ 自定义动作**、整数积分图（SAT）+ 零漂移方差 + ARMv8-A NEON + `2×` 金字塔模板匹配（`image_match.cpp`）、PNG 解码、多光照估测、单尺度光流、水域/鱼影分割、`WaitBite` `<2,000 px` 门卫预检与 `Reel` `±96×±64` 动态跟踪窗、岛屿全景建图与寻路模块（`nav/`）、JSON 解析、虚拟摇杆、RAII `TouchGuard` 与分阶段采样帧率控制（`WaitBite 18 FPS` / `Reel 26 FPS`）。

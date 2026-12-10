@@ -55,7 +55,7 @@ PetitMeow 内置了一个**纯本地、零第三方 HTTP 依赖**的 MCP（Model
 
 ### 1.3 虚拟屏、游戏控制与视觉探针档 `VIRTUAL_DISPLAY_CONTROL`（23 个工具，默认关闭）
 
-> 默认严格锁定 `MaaFwVirtualDisplay`（`displayId > 0`），**严禁对主屏 `Display #0` 做无人值守触控**；截屏默认 `mask_uid=true` 自动涂黑右下角 UID 区域。无障碍前台后端仅支持单指，`game_multi_touch` 会直接返回 `unsupported_backend`。
+> 默认严格锁定 `joseph 云游戏`（`displayId > 0`），**严禁对主屏 `Display #0` 做无人值守触控**；截屏默认 `mask_uid=true` 自动涂黑右下角 UID 区域。无障碍前台后端仅支持单指，`game_multi_touch` 会直接返回 `unsupported_backend`。
 >
 > **底层 `--probe` 说明**：Native Agent 离线探针协议（`libpetit_agent.so --probe` / 宿主机 `petit_probe`）已扩展至 **7 项操作**：`inspect_water_vision`、`match_template_region`、`sample_region_colors`、`detect_incoming_call`、`detect_game_state`、`test_template` 以及新增的 **`nav_detect`**（支持 `mode = objects | arrow | dhash | all`，用于离线验证地图体素对象、玩家箭头与岛屿指纹）。
 
@@ -75,7 +75,7 @@ PetitMeow 内置了一个**纯本地、零第三方 HTTP 依赖**的 MCP（Model
 | 40 | `sample_region_colors` | 采样 ROI 的 BGR/HSV 统计、通道比差、米白气泡与炭棕胶囊占比 |
 | 41 | `match_template_region` | 多尺度模板匹配（`CCoeffNormed` + `1-SqDiffNormed`） |
 | 42 | `detect_game_state` | 单帧全场景状态汇总（对话/气泡/胶囊/跳跃/咬钩/金环/捕虫/浮标/体力/来电/鱼影） |
-| 43 | `manage_virtual_display` | 创建/重建/关闭 `MaaFwVirtualDisplay` 及在虚拟屏内拉起/切回/停止目标应用 |
+| 43 | `manage_virtual_display` | 创建/重建/关闭 `joseph 云游戏` 及在虚拟屏内拉起/切回/停止目标应用 |
 | 44 | `game_joystick_move` | 虚拟摇杆持续移动（中心 `(266, 523)`，支持角度/8 方位/`dx,dy` 与可选自动跳跃） |
 | 45 | `game_swipe` | 单指平滑插值滑动（`try/finally` 保证抬手） |
 | 46 | `game_hold_and_capture` | 蓄力按住并截帧（用于钓鱼瞄准、潜行等按住态采样） |
