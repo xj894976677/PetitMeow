@@ -7,4 +7,3 @@ com/aliothmoon/maafw/runner/StubRunnerPort.kt	准备运行环境（${plan.resour
 com/aliothmoon/maafw/runner/StubRunnerPort.kt	开始任务: ${task.taskName}
 com/aliothmoon/maafw/runner/StubRunnerPort.kt	本轮执行结束: ${result::class.simpleName}
 com/aliothmoon/maafw/ui/settings/SettingsScreen.kt	简体中文
-com/aliothmoon/maafw/constant/DefaultDisplayConfig.kt	joseph 云游戏

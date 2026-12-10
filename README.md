@@ -168,7 +168,7 @@ resource/                                  # PI 根目录（对应 petitmeow.pi-
 <summary>🤖 查看本地 MCP 服务（51 工具 + 5 资源）与 BYOK AI 助手亮点</summary>
 
 - **本地 MCP Server（`mcp/`，默认关闭）**：纯 JDK `ServerSocket` Streamable HTTP（JSON-RPC 2.0），零第三方 HTTP 依赖、零静默联网；默认仅监听 `127.0.0.1:18421`（支持 opt-in 局域网），强制拒绝任意 `Origin`、校验 `Host` 白名单、禁用 HTTP 3xx 重定向，并使用 256-bit 恒定时间比对 Bearer 令牌（Token 排除出云备份与换机迁移）。
-  - **三档热生效权限**：`READ_ONLY`（14 工具，开启后默认启用，新增 `list_cached_islands` 与 `get_island_map_summary`）/ `CONFIG_WRITE`（14 工具，默认关闭，含 20 份自动备份、原子批改与 `set_map_overrides`）/ `VIRTUAL_DISPLAY_CONTROL`（23 工具，默认关闭，锁定 `joseph 云游戏`，严禁无人值守操控主屏 `Display #0`，截帧默认遮黑右下角 UID，内置 C++ `--probe` **7 项**离线探针操作，含 `nav_detect`）。
+  - **三档热生效权限**：`READ_ONLY`（14 工具，开启后默认启用，新增 `list_cached_islands` 与 `get_island_map_summary`）/ `CONFIG_WRITE`（14 工具，默认关闭，含 20 份自动备份、原子批改与 `set_map_overrides`）/ `VIRTUAL_DISPLAY_CONTROL`（23 工具，默认关闭，锁定 `joseph cloud game`，严禁无人值守操控主屏 `Display #0`，截帧默认遮黑右下角 UID，内置 C++ `--probe` **7 项**离线探针操作，含 `nav_detect`）。
   - **5 个只读资源**：`petitmeow://status`、`petitmeow://tasks`、`petitmeow://anchors`、`petitmeow://templates`、`petitmeow://manual`。
   - **PC 端 stdio 代理**：提供零依赖 Python 3 标准库脚本 [scripts/mcp/petitmeow_mcp_proxy.py](scripts/mcp/petitmeow_mcp_proxy.py)，便于接入 Claude Code、Codex、Cursor 等客户端。详见 [MCP 使用指南](docs/zh/user/mcp-guide.md)。
 - **独立 BYOK AI 助手（`ai/`，默认关闭，与 MCP 零耦合）**：使用用户自填的 OpenAI 兼容接口与自有 API Key（AndroidKeyStore `AES/GCM/NoPadding` 加密存储且排除出云备份/换机迁移），首次开启需通过 `MaaFloatingNoticeDialog` 独立知情同意弹窗；支持受控对话（敏感写入/控制工具经 `PendingToolApproval` 人工确认）、一键脱敏日志诊断、公告兑换码提取（勾选确认后导入）以及默认关闭的 VLM 慢通路兜底（发图强制遮黑右下角 UID，硬拦截 CAPTCHA、付费与登出操作）。

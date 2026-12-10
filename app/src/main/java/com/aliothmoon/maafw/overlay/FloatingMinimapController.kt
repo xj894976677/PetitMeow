@@ -145,7 +145,7 @@ private data class FloatingMinimapState(
  * 基于 FloatingX 2.3.7 的透明实时小地图悬浮窗控制器。
  *
  * 物理隔离约束：
- * - 始终挂载在主屏 **Display #0**（使用 `Application` 上下文），与 `joseph 云游戏` (`displayId > 0`) 物理隔离，零截图污染。
+ * - 始终挂载在主屏 **Display #0**（使用 `Application` 上下文），与 `joseph cloud game` (`displayId > 0`) 物理隔离，零截图污染。
  * - 仅在 `(backendMode == "shizuku" || backendMode == "root") && activeVirtualDisplayId > 0` 时允许显示；
  *   在 `accessibility` 或 `displayId <= 0` 下调用 [show] 会安全拒绝返回 `false` 并立即清理任何残留窗口。
  */

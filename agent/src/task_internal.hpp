@@ -161,7 +161,7 @@ inline bool hold_click_action(TaskContext& ctx, const Point& pt, double hold_s =
     if (!ctx.touch->down(0, pt.x, pt.y)) return false;
     // 按下后补一次同点 move，让手势轨迹连续
     //
-    // 虚拟屏（joseph 云游戏）的 down/up 是两次独立注入，中间没有事件；
+    // 虚拟屏（joseph cloud game）的 down/up 是两次独立注入，中间没有事件；
     // 部分引擎把这种序列当成“按下即抖一下就抬”而不触发长按（实测帧差恒为 0）。
     // 同点 move 对单点点击语义无影响，但能让长按被正确识别。
     (void)ctx.touch->move(0, pt.x, pt.y);

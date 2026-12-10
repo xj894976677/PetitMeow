@@ -104,7 +104,7 @@ PetitMeow 支持 **三种截屏与触控后端**，可在 **设置 → 运行后
 - 内置两档虚拟屏预设（定义于 `petitmeow.pi-profile.yaml`）：
   - **`720P`（推荐）**：`1280×720`，`240 DPI`，`PETIT_SAFE_INSETS = 0,0,0,0`
   - **`1080P`**：`1920×1080`，`280 DPI`
-- 新建的后台虚拟屏（`joseph 云游戏`）初始没有任何应用画面。使用虚拟屏挂机时，**必须在队列开头勾选 `PetitStartApp`（启动并进入星布谷地）**：它会拉起 `com.miHoYo.Planet` 并自动串联 `PetitStartGame`，跳过白屏/黑屏过场、在检测到登录/验证弹窗时暂停等待手动处理、点击「开始游戏 / 进入游戏」，并**连续 2 帧确认主世界右上 HUD** 后才进入后续任务。
+- 新建的后台虚拟屏（`joseph cloud game`）初始没有任何应用画面。使用虚拟屏挂机时，**必须在队列开头勾选 `PetitStartApp`（启动并进入星布谷地）**：它会拉起 `com.miHoYo.Planet` 并自动串联 `PetitStartGame`，跳过白屏/黑屏过场、在检测到登录/验证弹窗时暂停等待手动处理、点击「开始游戏 / 进入游戏」，并**连续 2 帧确认主世界右上 HUD** 后才进入后续任务。
 
 > 完整配对步骤、Root 授权、无障碍建图手动缩放与 Android 14–16 MediaProjection 细节请阅读 [后端配置与降级说明](setup-backends.md)。注意：无障碍前台模式下 **FloatingX 透明悬浮小地图会自动禁用并关闭**，执行建图/更新任务时会提示手动双指缩放到最小地图视角。
 
@@ -263,7 +263,7 @@ Native Agent 与客户端按以下顺序解析图像模板、锚点配置、模�
 - **51 个工具 + 5 个只读资源**（三档独立权限热生效，无需重启端口）：
   - `READ_ONLY`（**14 个工具**，开启 MCP 后默认放行）：状态、任务列表、选项、手册、备份、脱敏日志、健康检查、锚点，以及缓存岛屿地图查询（`list_cached_islands`、`get_island_map_summary`，省略 `self_player_name`）。
   - `CONFIG_WRITE`（**14 个工具**，默认关闭）：增删改排任务、原子批量修改（自动备份）、锚点覆写、会话热覆盖、自定义礼包码，以及岛屿地图覆写（`set_map_overrides`，写前备份 `user_overrides.backup.json` 并递增 `revision++` 热重载）。
-  - `VIRTUAL_DISPLAY_CONTROL`（**23 个工具**，默认关闭）：严格锁定 `joseph 云游戏`（`displayId > 0`），**禁止对主屏 `Display #0` 做无人值守触控**；截屏默认 `mask_uid=true` 涂黑右下角 UID（底层 `--probe` 支持 7 项离线视觉操作，含 `nav_detect`）。
+  - `VIRTUAL_DISPLAY_CONTROL`（**23 个工具**，默认关闭）：严格锁定 `joseph cloud game`（`displayId > 0`），**禁止对主屏 `Display #0` 做无人值守触控**；截屏默认 `mask_uid=true` 涂黑右下角 UID（底层 `--probe` 支持 7 项离线视觉操作，含 `nav_detect`）。
   - **5 个只读资源**：`petitmeow://status`、`petitmeow://tasks`、`petitmeow://anchors`、`petitmeow://templates`、`petitmeow://manual`。
 - **接入方式**：
   - **`adb forward` 回环隧道（强烈推荐）**：仅监听 `127.0.0.1:18421`，搭配纯 Python 3 标准库 stdio 代理 `scripts/mcp/petitmeow_mcp_proxy.py` 与 `64` 位小写 hex Bearer 令牌使用。

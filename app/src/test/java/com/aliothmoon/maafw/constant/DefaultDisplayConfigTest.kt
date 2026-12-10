@@ -7,6 +7,6 @@ class DefaultDisplayConfigTest {
 
     @Test
     fun `virtual display is created under the configured name`() {
-        assertEquals("joseph 云游戏", DefaultDisplayConfig.VD_NAME)
+        assertEquals("joseph cloud game", DefaultDisplayConfig.VD_NAME)
     }
 }

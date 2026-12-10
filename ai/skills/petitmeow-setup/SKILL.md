@@ -26,7 +26,7 @@ description: Configure, connect, and troubleshoot the PetitMeow Android mobile M
 2. **以实时工具与资源为准**：任务选项、默认锚点与手册内容通过 `list_tasks`、`get_task_options`、`get_anchor_overrides`、`read_manual` 或只读资源 `petitmeow://*` 读取，不凭记忆编造字段名。
 3. **写操作前先确认**：调用任何 `CONFIG_WRITE` 工具修改配置页、任务顺序、锚点覆盖、岛屿地图覆写（`set_map_overrides`，写入前自动生成 `user_overrides.backup.json` 并原子递增 `revision`）或兑换码前，先简述将要改动的内容并取得用户同意；配置写入均会自动备份（最多保留 20 份），出错可用 `list_config_backups` + `restore_config_backup` 安全回滚。批量改动优先使用 `apply_task_config_batch`（原子校验，失败零写入）。
 4. **严守虚拟屏与防破坏边界**：
-   - `VIRTUAL_DISPLAY_CONTROL` 默认严格锁定 `joseph 云游戏`（`displayId > 0`），绝不对主屏 `Display #0` 做无人值守触控。
+   - `VIRTUAL_DISPLAY_CONTROL` 默认严格锁定 `joseph cloud game`（`displayId > 0`），绝不对主屏 `Display #0` 做无人值守触控。
    - 若后端为前台无障碍模式（`ACCESSIBILITY`），仅支持单指操作，`game_multi_touch` 会返回不支持错误。
    - **绝不**代用户执行付费/抽卡/消耗货币/删除不可恢复数据/退出登录操作，也**绝不**尝试绕过人机验证（CAPTCHA）。
 5. **隐私与脱敏**：

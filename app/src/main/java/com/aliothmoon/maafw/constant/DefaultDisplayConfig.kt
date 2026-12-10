@@ -7,7 +7,7 @@ package com.aliothmoon.maafw.constant
  */
 object DefaultDisplayConfig {
     /** 建屏时的名字，只在 dumpsys 里可见 */
-    const val VD_NAME = "joseph 云游戏"
+    const val VD_NAME = "joseph cloud game"
 
     const val DISPLAY_NONE = -1
 

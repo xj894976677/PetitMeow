@@ -2,7 +2,7 @@
 
 **简体中文** · [English](../../en/dev/mobile-asset-and-nav-index.md) | [返回首页](../../../README.md) · [用户手册](../user/manual.md) · [更新日志](../../../CHANGELOG.md) · [构建指南](../../../BUILDING.md)
 
-> 更新日期：2026-12-07 | 基准分辨率：`1280 × 720`（横屏 16:9，Android 后台虚拟屏 `joseph 云游戏`，未触碰主屏 `Display #0`）
+> 更新日期：2026-12-07 | 基准分辨率：`1280 × 720`（横屏 16:9，Android 后台虚拟屏 `joseph cloud game`，未触碰主屏 `Display #0`）
 > 只读参照基准：[`architect9331/MaaPetit`](https://github.com/architect9331/MaaPetit)（未作任何修改）
 
 ## 1. 图标与模板资源总览
@@ -94,7 +94,7 @@
 
 ---
 
-## 3. 手机端完整 18-App + 5-Dock 实机测绘表（后台虚拟屏 `joseph 云游戏`，`1280×720`）
+## 3. 手机端完整 18-App + 5-Dock 实机测绘表（后台虚拟屏 `joseph cloud game`，`1280×720`）
 
 > 手机机身 `x=126..591, y=12..710`；左上关闭 `X (72,62)`（框 `(53,43,54,52)`）；4 列中心 `x = 198 / 305 / 412 / 519`。**安全覆盖：17/17 安全 App + 3/3 安全 Dock 全部实采完毕**。**严禁使用 `keyevent 4`**（会杀掉 Unity 进程）。
 

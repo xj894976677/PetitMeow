@@ -17,6 +17,7 @@ import android.os.HandlerThread
 import android.os.SystemClock
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import com.aliothmoon.maafw.constant.DefaultDisplayConfig.VD_NAME
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -177,7 +178,7 @@ object ScreenCaptureSession {
         reader.setOnImageAvailableListener({ r -> onImageAvailable(r) }, handler)
         val display = runCatching {
             projection.createVirtualDisplay(
-                "PetitMeowCapture",
+                VD_NAME,
                 width,
                 height,
                 densityDpi,

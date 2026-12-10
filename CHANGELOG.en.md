@@ -10,7 +10,7 @@
 
 ### 🐛 Bug Fixes & Improvements
 
-- (Virtual display name) The virtual display created on Android startup is now named `joseph 云游戏`. Both the background virtual display and the primary-display mirror pass `DefaultDisplayConfig.VD_NAME` to DisplayManager; the name is visible in `dumpsys`.
+- (Virtual display name) Every Android virtual display is now named `joseph cloud game`. The background virtual display, the primary-display mirror, and the accessibility capture display all pass `DefaultDisplayConfig.VD_NAME` to DisplayManager; the name is visible in `dumpsys`.
 
 ## [0.3.2] - 2026-12-09
 
