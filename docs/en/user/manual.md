@@ -104,7 +104,7 @@ PetitMeow supports **three capture and touch backends**, switchable anytime unde
 - Two virtual display presets are declared in `petitmeow.pi-profile.yaml`:
   - **`720P` (Recommended)**: `1280×720`, `240 DPI`, `PETIT_SAFE_INSETS = 0,0,0,0`
   - **`1080P`**: `1920×1080`, `280 DPI`
-- A freshly created virtual display (`MaaFwVirtualDisplay`) starts blank. When running on a virtual display, **you must check `PetitStartApp` at the start of the queue**: it launches `com.miHoYo.Planet` and automatically chains `PetitStartGame`, waits through white/black splash screens, pauses on `manual_login_guard` if account login appears, taps Start/Enter, and requires **2 consecutive main-world top-right HUD frames** before continuing.
+- A freshly created virtual display (`joseph cloud game`) starts blank. When running on a virtual display, **you must check `PetitStartApp` at the start of the queue**: it launches `com.miHoYo.Planet` and automatically chains `PetitStartGame`, waits through white/black splash screens, pauses on `manual_login_guard` if account login appears, taps Start/Enter, and requires **2 consecutive main-world top-right HUD frames** before continuing.
 
 > For Shizuku pairing, Root setup, Accessibility manual map zoom, and Android 14–16 MediaProjection details, see [Setup Backends](setup-backends.md). Note: under Accessibility foreground mode, the **FloatingX transparent floating minimap is automatically disabled/dismissed**, and map init/update prompts for manual two-finger pinch-out to minimum zoom.
 
@@ -263,7 +263,7 @@ Lets external desktop/local AI clients (Claude Code, Codex, Cursor, etc.) reuse 
 - **51 Tools + 5 Read-Only Resources** (three independent permission tiers, hot-applied without restarting the listener):
   - `READ_ONLY` (**14 tools**, enabled once MCP turns on): setup status, task list, options, manual, backups, scrubbed logs, runtime health, anchor overrides, plus cached island map inspection (`list_cached_islands`, `get_island_map_summary` omitting `self_player_name`).
   - `CONFIG_WRITE` (**14 tools**, off by default): add/remove/reorder/update tasks, atomic batch updates (auto-backup), anchor overrides, in-memory `pipeline_override`, custom redeem codes, plus island map overrides (`set_map_overrides` with pre-write `user_overrides.backup.json` and atomic `revision++` hot-reload).
-  - `VIRTUAL_DISPLAY_CONTROL` (**23 tools**, off by default): locked strictly to `MaaFwVirtualDisplay` (`displayId > 0`)—**unattended touch on primary `Display #0` is forbidden**; screenshots default to `mask_uid=true` (bottom-right UID blacked out). Underlying `--probe` now exposes 7 offline vision ops (incl. `nav_detect`).
+  - `VIRTUAL_DISPLAY_CONTROL` (**23 tools**, off by default): locked strictly to `joseph cloud game` (`displayId > 0`)—**unattended touch on primary `Display #0` is forbidden**; screenshots default to `mask_uid=true` (bottom-right UID blacked out). Underlying `--probe` now exposes 7 offline vision ops (incl. `nav_detect`).
   - **5 Read-Only Resources**: `petitmeow://status`, `petitmeow://tasks`, `petitmeow://anchors`, `petitmeow://templates`, `petitmeow://manual`.
 - **Connection Methods**:
   - **`adb forward` Loopback Tunnel (Strongly Recommended)**: Binds only `127.0.0.1:18421`, bridged via the zero-dependency Python 3 stdio proxy `scripts/mcp/petitmeow_mcp_proxy.py` with a 64-character lowercase hex Bearer token.

@@ -4,6 +4,7 @@ import com.aliothmoon.maafw.capability.CapabilityContext
 import com.aliothmoon.maafw.capability.CapabilityRegistry
 import com.aliothmoon.maafw.capability.CapabilityResult
 import com.aliothmoon.maafw.capability.PermissionTier
+import com.aliothmoon.maafw.constant.DefaultDisplayConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -212,7 +213,7 @@ class McpProtocolHandler(
             append("Confirm with the user before writing config or operating the game. ")
             append("Enabled permission tiers: ")
             append(tiersSummary)
-            append(". Virtual display control is strictly scoped to MaaFwVirtualDisplay (displayId > 0) ")
+            append(". Virtual display control is strictly scoped to ${DefaultDisplayConfig.VD_NAME} (displayId > 0) ")
             append("and masks the bottom-right UID corner by default.")
         }
         return buildJsonObject {

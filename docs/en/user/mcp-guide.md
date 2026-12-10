@@ -55,7 +55,7 @@ All tools are gated by three independent permission tiers. Enabling the MCP serv
 
 ### 1.3 Virtual Display, Game Control & Vision Probe Tier `VIRTUAL_DISPLAY_CONTROL` (23 Tools, Off by Default)
 
-> Strictly locked by default to `MaaFwVirtualDisplay` (`displayId > 0`). **Unattended touch input on primary `Display #0` is strictly forbidden.** Screenshots default to `mask_uid=true`, automatically blacking out the bottom-right UID area. The Accessibility foreground backend supports single-finger input only; `game_multi_touch` returns `unsupported_backend`.
+> Strictly locked by default to `joseph cloud game` (`displayId > 0`). **Unattended touch input on primary `Display #0` is strictly forbidden.** Screenshots default to `mask_uid=true`, automatically blacking out the bottom-right UID area. The Accessibility foreground backend supports single-finger input only; `game_multi_touch` returns `unsupported_backend`.
 >
 > **Underlying `--probe` note**: The offline Native Agent probe protocol (`libpetit_agent.so --probe` / host `petit_probe`) now exposes **7 ops**: `inspect_water_vision`, `match_template_region`, `sample_region_colors`, `detect_incoming_call`, `detect_game_state`, `test_template`, plus **`nav_detect`** (`mode = objects | arrow | dhash | all` for offline map voxel object, player arrow, and island fingerprint checks).
 
@@ -75,7 +75,7 @@ All tools are gated by three independent permission tiers. Enabling the MCP serv
 | 40 | `sample_region_colors` | Sample ROI BGR/HSV stats, channel ratios/diffs, cream-bubble ratio, and dark-capsule ratio |
 | 41 | `match_template_region` | Multi-scale template matching (`CCoeffNormed` + `1-SqDiffNormed`) |
 | 42 | `detect_game_state` | Single-frame scene summary (dialogue/bubble/capsule/jump/bite/gold-ring/bug/bobber/stamina/incoming-call/fish shadows) |
-| 43 | `manage_virtual_display` | Create, recreate, or close `MaaFwVirtualDisplay`, and launch, focus, or stop the target app inside it |
+| 43 | `manage_virtual_display` | Create, recreate, or close `joseph cloud game`, and launch, focus, or stop the target app inside it |
 | 44 | `game_joystick_move` | Sustained virtual-joystick movement (center `(266, 523)`, supports angle / 8-direction / `dx,dy` and optional auto-jump) |
 | 45 | `game_swipe` | Single-finger smoothly interpolated swipe (`try/finally` guarantees finger release) |
 | 46 | `game_hold_and_capture` | Press-and-hold while capturing frames (for sampling fishing aim, sneaking, or other held states) |
